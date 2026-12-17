@@ -123,7 +123,7 @@ function generateSignaturePDF(exam, brCode, examNumbers, fullPath, docType = 'ma
       doc.pipe(stream);
 
       const margin = 35;
-      const topOffset = 90;
+      const topOffset = 95;
       const rowHeight = 20;
       const colGap = 10;
       const colWidth = 168;
@@ -146,11 +146,11 @@ function generateSignaturePDF(exam, brCode, examNumbers, fullPath, docType = 'ma
             ? `Provisional Certificate Distribution - ${exam}`
             : `Marksheet Distribution - ${exam}`;
 
-        // Header Title Layout
+        // Header Title Layout (reserve 2 lines for title)
         doc
           .font("Helvetica-Bold")
           .fontSize(16)
-          .text(titleText, margin, 30, {
+          .text(titleText, margin, 28, {
             align: "center",
           });
         doc
@@ -158,7 +158,7 @@ function generateSignaturePDF(exam, brCode, examNumbers, fullPath, docType = 'ma
           .text(
             `BR_CODE: ${brCode}      |      Total Students: ${totalItems}      |      Page: ${pageNum}`,
             margin,
-            55,
+            72,
             { align: "center" },
           );
 
